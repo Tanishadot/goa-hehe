@@ -386,21 +386,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:50px 0 10px;l
     <div class="pack" id="pack"></div>
   </section>
 
-  <section class="block" id="share">
-    <div class="caps eyebrow">Make it a website</div>
-    <h2>Share it live</h2>
-    <p class="lede">Two free tools. Netlify gives this page a link anyone can open. Firebase keeps one shared copy of the plan, so a drag or a suggestion on one phone shows up on all six.</p>
-    <ol class="steps">
-      <li><b>Put it online.</b> Rename this file to <code>index.html</code>, put it alone in a folder, and drag that folder onto <code>app.netlify.com/drop</code>. You get a link straight away. Sign up (free) to keep the site and give it a nicer name like hehe-goa.netlify.app.</li>
-      <li><b>Create the shared plan.</b> On <code>console.firebase.google.com</code>, add a project (Analytics off is fine), open Build, then Realtime Database, then Create database, and pick test mode.</li>
-      <li><b>Open it up for the trip.</b> In the Rules tab, replace everything with the rules below and Publish. Test mode rules switch off after 30 days, these don't.</li>
-      <li><b>Connect.</b> Copy the database address from the Data tab (it ends in firebaseio.com or firebasedatabase.app), paste it below and tap Connect. Then tap Copy group link and send that link in the group. (Already done for hehe-goa.netlify.app: the plain link is all anyone needs.)</li>
-    </ol>
-    <pre class="rules">{ "rules": { "goa": { ".read": true, ".write": true } } }</pre>
-    <div class="dbbox" id="dbBox"><input id="dbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com"><button class="btn solid" id="dbGo">Connect</button></div>
-    <div id="dbState"></div>
-    <p class="fine">Anyone with the group link can edit, so keep phone numbers, PNRs and money details out of it.</p>
-  </section>
 
   <footer>Photos from Wikimedia Commons, saved inside this page so they work offline.<br>Made for the Hehe trip group.</footer>
 </main>
@@ -967,15 +952,15 @@ function connect(){
 }
 function groupLink(){return location.href.split("#")[0]+"#db="+encodeURIComponent(cleanDB(DB))}
 function setStatus(s){status=s;const bar=document.getElementById("syncbar"),st=document.getElementById("dbState");
-  const T={off:["off","Only saved on this phone right now.",'<a href="#share">Turn on the shared plan</a>'],
+  const T={off:["off","Only saved on this phone right now.",""],
     connecting:["wait","Connecting to the shared plan…",""],live:["on","Shared plan is live. Changes show up for everyone.",""],
-    offline:["wait","You're offline. Changes will sync when you're back.",""],error:["err","Can't reach the shared plan. Check the address and the rules.",'<a href="#share">Fix it</a>']}[s];
+    offline:["wait","You're offline. Changes will sync when you're back.",""],error:["err","Can't reach the shared plan right now. Your changes are saved on this phone.",""]}[s];
   if(bar)bar.innerHTML=`<span class="sd ${T[0]}"></span><span>${T[1]}</span>${T[2]}`;
   if(st)st.innerHTML=DB?`<div class="line"><span class="sd ${T[0]}"></span> ${T[1]}</div><div class="actions"><button class="btn" id="copyLink">Copy group link</button><button class="btn" id="dbOff">Disconnect</button></div>`:"";
   const cl=document.getElementById("copyLink");if(cl)cl.onclick=()=>{const l=groupLink();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("Group link copied")).catch(()=>prompt("Copy this link",l))};
   const off=document.getElementById("dbOff");if(off)off.onclick=()=>{DB="";LS.set("goa3_db","");connect()};
 }
-document.getElementById("dbGo").onclick=async()=>{const v=cleanDB(document.getElementById("dbUrl").value);
+if(document.getElementById("dbGo"))document.getElementById("dbGo").onclick=async()=>{const v=cleanDB(document.getElementById("dbUrl").value);
   if(!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(v)){toast("That doesn't look like a Firebase database address");return}
   DB=v;try{await api("ping","PUT",Date.now());LS.set("goa3_db",DB);connect();toast("Connected")}catch(e){DB=LS.get("goa3_db","");setStatus("error");toast("Couldn't write to it. Check the rules step.")}};
 window.addEventListener("online",()=>{if(DB)connect()});

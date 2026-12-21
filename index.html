@@ -6,7 +6,7 @@
 <title>The Hehe Trip · Goa</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#f7f2ea;--sand:#ece3d4;--ink:#1f2a24;--green:#2f4a3c;--gold:#b8925a;--muted:#7d7a70;--line:#dcd2c1;--white:#fffdf9}
+:root{--ivory:#fdf7e6;--sand:#f7e7b8;--ink:#2b3f5c;--green:#e36888;--gold:#f08c21;--muted:#857866;--line:#efdba8;--white:#fffcf3;--sea:#6698cc;--matcha:#b4b534;--butter:#f2d88f}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:Inter,system-ui,sans-serif;background:var(--ivory);color:var(--ink);font-size:15px;overflow-x:hidden}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
@@ -52,7 +52,7 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:44px;line-he
 .filters{position:sticky;top:0;z-index:20;background:var(--ivory);display:flex;gap:6px;overflow-x:auto;padding:14px 0;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .filters::-webkit-scrollbar{display:none}
 .filters button{flex:0 0 auto;font:500 12px Inter;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
-.filters button.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.filters button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
 
 /* days */
 .travel{display:flex;align-items:baseline;gap:16px;padding:26px 0;border-bottom:1px solid var(--line)}
@@ -81,12 +81,12 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:44px;line-he
 .card .idx{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:15px}
 .card h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;line-height:1.1;margin:2px 0 4px}
 .card .area{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.card .note{font-size:13px;color:#4c5148;line-height:1.45;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .note{font-size:13px;color:#4a5568;line-height:1.45;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card.done h3{text-decoration:line-through;text-decoration-color:var(--gold)}
 .card.done .ph{filter:grayscale(.7)}
 .visited{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-left:6px}
 
-.nophoto{background:linear-gradient(135deg,#2f4a3c,#4a6a58)!important;position:relative}
+.nophoto{background:linear-gradient(135deg,#e36888,#f08c21)!important;position:relative}
 .card .ph.nophoto::before{content:attr(data-initial);position:absolute;inset:0;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:44px;color:rgba(255,255,255,.75)}
 
 /* timeline */
@@ -108,13 +108,13 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:44px;line-he
 .card .info{flex:1;min-width:0}
 .card.dim{opacity:.28}
 .grip{flex:0 0 34px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:grab;touch-action:none;border-left:1px solid var(--line)}
-.grip i{display:block;width:16px;height:2px;background:#b9ae9c;border-radius:2px}
+.grip i{display:block;width:16px;height:2px;background:#d9bf7a;border-radius:2px}
 .pool .card .ph{flex-basis:96px!important;height:96px!important}
 .flag{display:inline-block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:2px}
-.flag.warn{background:#f3dfd6;color:#8a3b1e}.flag.sun{background:#f4e6cc;color:#7a5a20}
+.flag.warn{background:#fadbe4;color:#a8345a}.flag.sun{background:#f2d88f;color:#7a4e0c}
 .ghost{position:fixed;z-index:400;background:var(--white);box-shadow:0 18px 40px rgba(0,0,0,.25);border-radius:6px;padding:8px!important;pointer-events:none;transform:rotate(-1deg);opacity:.96}
 .card.src{display:none}
-.placeholder{border:2px dashed var(--gold);border-radius:6px;background:rgba(184,146,90,.08);margin:6px 0}
+.placeholder{border:2px dashed var(--gold);border-radius:6px;background:rgba(240,140,33,.08);margin:6px 0}
 body.dragging{user-select:none;-webkit-user-select:none}
 body.dragging .leg{opacity:.25}
 .list.target{background:rgba(184,146,90,.05);border-radius:6px}
@@ -136,7 +136,7 @@ body.dragging .leg{opacity:.25}
 .rates label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
 .rates input{font:500 15px Inter;padding:9px 10px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);width:100%}
 .tips{margin-top:18px}
-.tips p{font-size:14px;line-height:1.6;color:#3d423a;padding:12px 0;border-top:1px solid var(--line)}
+.tips p{font-size:14px;line-height:1.6;color:#3e4b5e;padding:12px 0;border-top:1px solid var(--line)}
 @media(max-width:420px){.card .ph{flex-basis:70px!important;height:70px!important}.card .time{flex-basis:44px}.card .note{display:none}.modes{grid-template-columns:1fr}}
 
 
@@ -148,14 +148,14 @@ body.dragging .leg{opacity:.25}
 .busfields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .busfields label{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .busfields input,.sform input,.sform select,.sform textarea,.dbbox input{font:400 14px Inter;padding:10px;border:1px solid var(--line);border-radius:4px;background:var(--ivory);color:var(--ink);width:100%;text-transform:none;letter-spacing:0}
-.businfo{margin:14px 0 0 18px;font-size:13px;line-height:1.55;color:#3d423a}
+.businfo{margin:14px 0 0 18px;font-size:13px;line-height:1.55;color:#3e4b5e}
 .businfo li{margin-bottom:6px}
-.busnext{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:#3d423a}
+.busnext{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.55;color:#3e4b5e}
 /* sync */
 .syncbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
-.syncbar a,.fine a{color:var(--green);font-weight:600}
+.syncbar a,.fine a{color:#c24d72;font-weight:600}
 .sd{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c9c0b0;flex:0 0 9px}
-.sd.on{background:#3aa262;box-shadow:0 0 0 4px rgba(58,162,98,.15)}.sd.wait{background:#d9a640}.sd.err{background:#c2502f}
+.sd.on{background:#b4b534;box-shadow:0 0 0 4px rgba(180,181,52,.2)}.sd.wait{background:#f08c21}.sd.err{background:#c2502f}
 /* suggestions */
 .sform{display:flex;flex-direction:column;gap:10px;margin-top:18px;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:16px}
 .sform .me{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
@@ -168,7 +168,7 @@ body.dragging .leg{opacity:.25}
 .sugg .sh{display:flex;justify-content:space-between;align-items:center;color:var(--gold)}
 .sugg h4{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;margin-top:6px}
 .sugg h4 small{font-family:Inter;font-size:12px;color:var(--muted);font-weight:400}
-.sugg p{font-size:14px;line-height:1.55;margin-top:6px;color:#3d423a}
+.sugg p{font-size:14px;line-height:1.55;margin-top:6px;color:#3e4b5e}
 .sa{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .sa button{font:500 12px Inter;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--white);cursor:pointer;color:var(--ink)}
 .sa button.on{background:var(--green);color:#fff;border-color:var(--green)}
@@ -176,7 +176,7 @@ body.dragging .leg{opacity:.25}
 .sa .who{font-size:12px;color:var(--muted)}
 .sa .added{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
 /* share setup */
-.steps{margin:16px 0 0 20px;font-size:14px;line-height:1.6;color:#3d423a}
+.steps{margin:16px 0 0 20px;font-size:14px;line-height:1.6;color:#3e4b5e}
 .steps li{margin-bottom:10px}
 .steps code,.rules{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:var(--sand);padding:1px 5px;border-radius:3px}
 .rules{display:block;padding:12px;margin:8px 0 14px;white-space:pre-wrap;word-break:break-all}
@@ -194,7 +194,7 @@ body.dragging .leg{opacity:.25}
 .meal .time{flex:0 0 52px;text-align:center;line-height:1}
 .meal .time b{font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;display:block;color:var(--gold)}
 .meal .time small{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.minfo{flex:1;min-width:0;background:#fbf6ee;border:1px dashed #d8c4a2;border-radius:6px;padding:10px 12px}
+.minfo{flex:1;min-width:0;background:#fff8e3;border:1px dashed #f2d88f;border-radius:6px;padding:10px 12px}
 .mlabel{color:var(--gold)}
 .mname{font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:600;margin-right:6px}
 .marea{font-size:12px;color:var(--muted)}
@@ -203,7 +203,7 @@ body.dragging .leg{opacity:.25}
 .mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .mchips button{font:500 12px Inter;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);cursor:pointer;color:var(--ink)}
 .mchips button i{font-style:normal;color:var(--muted);font-size:11px}
-.mchips button.on{background:var(--green);border-color:var(--green);color:#fff}.mchips button.on i{color:#d6e6dc}
+.mchips button.on{background:var(--green);border-color:var(--green);color:#fff}.mchips button.on i{color:#ffe3ea}
 .tl-row.mid .dot{background:var(--ivory);box-shadow:0 0 0 2px var(--green)}
 .close.inline{float:right;position:static;background:var(--sand)}
 .flist{margin-top:14px}
@@ -270,7 +270,7 @@ body.dragging .leg{opacity:.25}
 .sheet .phc{position:absolute;left:14px;bottom:10px;color:#fff;font-size:10px;opacity:.85;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .sheet .body{padding:22px 22px 34px}
 .sheet h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:36px;line-height:1.05;margin:6px 0 4px}
-.sheet p{line-height:1.65;color:#3d423a;margin-top:12px}
+.sheet p{line-height:1.65;color:#3e4b5e;margin-top:12px}
 .sheet .lbl{margin:26px 0 10px;color:var(--muted)}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opts button{font:500 13px Inter;padding:10px 14px;border:1px solid var(--line);background:var(--white);border-radius:4px;cursor:pointer;color:var(--ink)}
@@ -334,7 +334,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:50px 0 10px;l
   <section class="block" id="suggest">
     <div class="caps eyebrow">Ideas from the group</div>
     <h2>Suggestions</h2>
-    <p class="lede">Post a place you want to add, or just a note. Once the shared plan is on, everyone sees it straight away, can +1 it, and anyone can move a place into the Maybe list.</p>
+    <p class="lede">Post a place you want to add, or just a note. Everyone sees it straight away, can +1 it, and anyone can move a place into the Maybe list.</p>
     <div class="sform">
       <label class="me">Posting as <select id="me"></select></label>
       <div class="kinds"><button data-kind="place" class="on">A place</button><button data-kind="food">A restaurant</button><button data-kind="note">A note</button></div>
@@ -681,7 +681,7 @@ function tick(){
 tick();setInterval(tick,1000);
 
 /* ---------- squad ---------- */
-const TONES=["#2f4a3c","#b8925a","#8a5a44","#4f6d7a","#6b5b73","#9a7b4f"];
+const TONES=["#f08c21","#e36888","#6698cc","#b4b534","#e0b443","#2b3f5c"];
 let squad=LS.get("goa2_squad",["Arshia","Deva","Hirvi","Add name","Add name","Add name"]);
 function drawSquad(){document.getElementById("squad").innerHTML=squad.map((n,i)=>`<div class="girl" data-i="${i}"><div class="ini" style="background:${TONES[i]}">${n==="Add name"?"+":esc(n[0].toUpperCase())}</div><span>${esc(n)}</span></div>`).join("")}
 document.getElementById("squad").onclick=e=>{const g=e.target.closest(".girl");if(!g)return;const i=+g.dataset.i;
@@ -869,7 +869,7 @@ document.getElementById("wa").onclick=()=>{
 document.getElementById("reset").onclick=()=>{if(confirm("Go back to the original plan?")){plan=JSON.parse(JSON.stringify(DEFAULT));done={};stays={};starts={};meals={};save();drawDays();toast("Original plan restored")}};
 
 let tt;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2200)}
-function petals(n){const c=["#b8925a","#d9b98a","#2f4a3c","#e8d8c0"];for(let i=0;i<n;i++){const s=document.createElement("div");s.className="petal";s.style.background=c[i%c.length];s.style.left=Math.random()*100+"vw";s.style.animationDuration=2+Math.random()*2+"s";s.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+function petals(n){const c=["#f08c21","#f2d88f","#e36888","#6698cc","#b4b534"];for(let i=0;i<n;i++){const s=document.createElement("div");s.className="petal";s.style.background=c[i%c.length];s.style.left=Math.random()*100+"vw";s.style.animationDuration=2+Math.random()*2+"s";s.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
 
 /* ---------- buses ---------- */
 let bus=Object.assign({out:{op:"",dep:"",board:"",arr:""},back:{op:"",dep:"",board:"",arr:""}},LS.get("goa3_bus",{}));

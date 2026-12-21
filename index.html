@@ -372,11 +372,41 @@ section.block:nth-of-type(4n) h2::before{background-image:url("data:image/svg+xm
 .toast{background:linear-gradient(100deg,var(--gold),var(--green))}
 footer{position:relative}
 footer::before{content:"";display:block;margin:0 auto 12px;width:120px;height:30px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%2090%20L8%2046%20Q10%2010%2050%208%20Q90%2010%2092%2046%20Z%22%20fill%3D%22%23f9c7d4%22%20stroke%3D%22%23e36888%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M50%2088%20L15.4%2028.0%22%20stroke%3D%22%23e36888%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50%2088%20L30.0%2013.4%22%20stroke%3D%22%23e36888%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50%2088%20L50.0%208.0%22%20stroke%3D%22%23e36888%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50%2088%20L70.0%2013.4%22%20stroke%3D%22%23e36888%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50%2088%20L84.6%2028.0%22%20stroke%3D%22%23e36888%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M38%2090%20h24%20l-4%208%20h-16z%22%20fill%3D%22%23e36888%22/%3E%3C/svg%3E") left/30px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M50%206%20L78%2080%20Q50%2096%2022%2080%20Z%22%20fill%3D%22%23cfe0f3%22%20stroke%3D%22%236698cc%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M41%2030%20Q52%2036%2061%2030%20M35%2046%20Q52%2054%2067%2046%20M29%2062%20Q52%2072%2073%2062%22%20fill%3D%22none%22%20stroke%3D%22%236698cc%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") center/26px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cpath%20d%3D%22M10%2060%20Q12%2020%2050%2018%20Q88%2020%2090%2060%20Q70%2080%2050%2080%20Q30%2080%2010%2060%20Z%22%20fill%3D%22%23e6e8a8%22%20stroke%3D%22%238f9028%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M50%2078%20L50%2024%20M30%2074%20Q30%2040%2042%2022%20M70%2074%20Q70%2040%2058%2022%20M18%2064%20Q20%2040%2032%2026%20M82%2064%20Q80%2040%2068%2026%22%20fill%3D%22none%22%20stroke%3D%22%238f9028%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") right/32px no-repeat}
+
+/* ---------- pages ---------- */
+:not(body)[data-page]{display:none}
+body[data-page="home"] [data-page="home"],body[data-page="plan"] [data-page="plan"],body[data-page="food"] [data-page="food"],body[data-page="ideas"] [data-page="ideas"],
+body[data-page="around"] [data-page="around"],body[data-page="sun"] [data-page="sun"],body[data-page="mood"] [data-page="mood"],body[data-page="pack"] [data-page="pack"]{display:block}
+body[data-page="home"] header.hero[data-page]{display:flex}
+body[data-page="plan"] .filters[data-page]{display:flex}
+body[data-page]:not([data-page="home"]) main.wrap{padding-top:10px}
+#days .day{display:none}
+body[data-sub="d30"] #day-d30,body[data-sub="d31"] #day-d31,body[data-sub="d1"] #day-d1,body[data-sub="d2"] #day-d2,body[data-sub="pool"] #day-pool{display:block}
+#busOut,#busBack{display:none!important}
+body[data-page="plan"][data-sub="bus1"] #busOut,body[data-page="plan"][data-sub="bus2"] #busBack{display:block!important}
+body[data-sub="bus1"] .filters,body[data-sub="bus2"] .filters{display:none!important}
+.tl div.on{background:var(--green);color:#fff;border-radius:14px}
+.tl div.on small{color:#ffe3ea}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+body[data-page="plan"] .pager[data-page]{display:flex}
+.pager button{flex:1;max-width:48%;text-align:left;font:500 16px Fredoka,system-ui,sans-serif;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;box-shadow:0 5px 0 -2px var(--butter)}
+.pager button.nx{text-align:right;margin-left:auto}
+.pager small{display:block;font-family:Caveat,cursive;font-size:18px;color:var(--green);font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tiles a{position:relative;display:block;height:150px;border-radius:20px;background:var(--sand) center/cover;text-decoration:none;color:#fff;overflow:hidden;box-shadow:0 6px 0 -2px var(--butter)}
+.tiles a::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(30,20,10,.7))}
+.tiles a span{position:absolute;left:12px;right:10px;bottom:10px}
+.tiles b{display:block;font:600 20px Fredoka,system-ui,sans-serif;line-height:1.1}
+.tiles small{font-size:12px;opacity:.9}
+.tiles a:nth-child(4n+1){transform:rotate(-1.2deg)}.tiles a:nth-child(4n+2){transform:rotate(1deg)}.tiles a:nth-child(4n+3){transform:rotate(.8deg)}.tiles a:nth-child(4n){transform:rotate(-.8deg)}
+.tiles a::after{content:"";position:absolute;top:-4px;left:50%;width:44px;height:14px;transform:translateX(-50%) rotate(-4deg);background:rgba(242,216,143,.9);border-radius:2px;z-index:2}
+.tiles a:nth-child(3n)::after{background:rgba(227,104,136,.7)}.tiles a:nth-child(3n+1)::after{background:rgba(102,152,204,.65)}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
-<header class="hero" id="top">
+<header class="hero" id="top" data-page="home">
   <div class="bg" id="heroBg"></div>
   <div class="caps">The Hehe Trip &nbsp;·&nbsp; Six of us</div>
   <div>
@@ -388,57 +418,63 @@ footer::before{content:"";display:block;margin:0 auto 12px;width:120px;height:30
   <div class="credit" id="heroCredit"></div>
 </header>
 
-<nav class="side" id="side" aria-label="Sections">
-  <div class="side-t">Hehe trip<small>jump to</small></div>
-  <a href="#top">Top</a>
-  <a href="#sec-squad">The squad</a>
-  <a href="#sec-plan">The plan</a>
-  <a class="sub" href="#busOut">29 Dec · bus there</a>
-  <a class="sub" href="#day-d30">30 Dec · North</a>
-  <a class="sub" href="#day-d31">31 Dec · North</a>
-  <a class="sub" href="#day-d1">1 Jan · South</a>
-  <a class="sub" href="#day-d2">2 Jan · South</a>
-  <a class="sub" href="#day-pool">Maybe list</a>
-  <a class="sub" href="#busBack">3 Jan · bus home</a>
-  <a href="#food">Feed us</a>
-  <a href="#suggest">Got ideas?</a>
-  <a href="#costs">Getting around</a>
-  <a href="#sec-sun">Sunsets</a>
-  <a href="#sec-mood">Beach brain</a>
-  <a href="#sec-pack">Pack the bag</a>
+<nav class="side" id="side" aria-label="Pages">
+  <div class="side-t">Hehe trip<small>pick a page</small></div>
+  <a href="#home" data-r="home">Home &amp; squad</a>
+  <a href="#plan" data-r="plan">The plan</a>
+  <a class="sub" href="#plan/bus1" data-r="plan/bus1">29 Dec · bus there</a>
+  <a class="sub" href="#plan/d30" data-r="plan/d30">30 Dec · North</a>
+  <a class="sub" href="#plan/d31" data-r="plan/d31">31 Dec · North</a>
+  <a class="sub" href="#plan/d1" data-r="plan/d1">1 Jan · South</a>
+  <a class="sub" href="#plan/d2" data-r="plan/d2">2 Jan · South</a>
+  <a class="sub" href="#plan/pool" data-r="plan/pool">Maybe list</a>
+  <a class="sub" href="#plan/bus2" data-r="plan/bus2">3 Jan · bus home</a>
+  <a href="#food" data-r="food">Feed us</a>
+  <a href="#ideas" data-r="ideas">Got ideas?</a>
+  <a href="#around" data-r="around">Getting around</a>
+  <a href="#sun" data-r="sun">Sunsets</a>
+  <a href="#mood" data-r="mood">Beach brain</a>
+  <a href="#pack" data-r="pack">Pack the bag</a>
 </nav>
 <div class="side-scrim" id="sideScrim"></div>
 <main class="wrap">
 
-  <section class="block" id="sec-squad">
+  <section class="block" id="sec-squad" data-page="home">
     <div class="caps eyebrow">the girls</div>
     <h2>The squad</h2>
     <p class="lede">Tap a name to change it.</p>
     <div class="squad" id="squad"></div>
   </section>
 
-  <section class="block" id="sec-plan">
+    <section class="block" data-page="home">
+    <div class="caps eyebrow">where to?</div>
+    <h2>Pick a page</h2>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="block" id="sec-plan" data-page="plan">
     <div class="caps eyebrow">the itinerary</div>
     <h2>The plan (ish)</h2>
-    <p class="lede">Hold the lines on the right of any place and drag it up, down, or into another day. Arrival times, drive times and the ride back to Summit update by themselves. Tap a place to change how long we stay or to mark it visited. Changes save on your phone.</p>
+    <p class="lede">Pick a day below. Drag the lines on the right to reorder, or tap a place to move it to another day, change how long we stay, or mark it visited. Times, meals and the ride back to Summit update by themselves.</p>
     <div class="syncbar" id="syncbar"></div>
     <div class="tl" id="tl"></div>
   </section>
 
-  <div class="filters" id="filters"></div>
+  <div class="filters" id="filters" data-page="plan"></div>
 
-  <div class="bus" id="busOut"></div>
-  <div id="days"></div>
-  <div class="bus" id="busBack"></div>
+  <div class="bus" id="busOut" data-page="plan"></div>
+  <div id="days" data-page="plan"></div>
+  <div class="bus" id="busBack" data-page="plan"></div>
+  <div class="pager" id="pager" data-page="plan"></div>
 
-  <section class="block" id="food">
+  <section class="block" id="food" data-page="food">
     <div class="caps eyebrow">brekkie, lunch, dinner</div>
     <h2>Feed us</h2>
     <p class="lede">Each meal sits in the timeline at the time we'll actually be hungry, and the suggestions are the closest popular places to where we'll be right then. Drag the plan around and these update by themselves. Tap a meal for details, or tap a name to pick it.</p>
     <div id="foodgrid"></div>
   </section>
 
-  <section class="block" id="suggest">
+  <section class="block" id="suggest" data-page="ideas">
     <div class="caps eyebrow">ideas from the group</div>
     <h2>Got ideas?</h2>
     <p class="lede">Post a place you want to add, or just a note. Everyone sees it straight away, can +1 it, and anyone can move a place into the Maybe list.</p>
@@ -457,7 +493,7 @@ footer::before{content:"";display:block;margin:0 auto 12px;width:120px;height:30
     <div id="slist"></div>
   </section>
 
-  <section class="block" id="costs">
+  <section class="block" id="costs" data-page="around">
     <div class="caps eyebrow">getting around</div>
     <h2>Scooty, cab or bus?</h2>
     <p class="lede">We sleep at Summit in Calangute all four nights, so every day ends there, South Goa included. Distances below come from the timeline, so they change when you drag places around. Rates are typical December prices; New Year week runs higher, so edit them once you have real quotes.</p>
@@ -471,7 +507,7 @@ footer::before{content:"";display:block;margin:0 auto 12px;width:120px;height:30
     </div>
   </section>
 
-  <section class="block" id="sec-sun">
+  <section class="block" id="sec-sun" data-page="sun">
     <div class="caps eyebrow">from Deva's list</div>
     <h2>Pick a sunset</h2>
     <div class="sunset" id="sunset">
@@ -481,13 +517,13 @@ footer::before{content:"";display:block;margin:0 auto 12px;width:120px;height:30
     </div>
   </section>
 
-  <section class="block" id="sec-mood">
+  <section class="block" id="sec-mood" data-page="mood">
     <div class="caps eyebrow">moodboard</div>
     <h2>Beach brain</h2>
     <div class="gallery" id="gallery"></div>
   </section>
 
-  <section class="block" id="sec-pack">
+  <section class="block" id="sec-pack" data-page="pack">
     <div class="caps eyebrow">packing</div>
     <h2>Pack the bag</h2>
     <div class="pack" id="pack"></div>
@@ -511,7 +547,7 @@ footer::before{content:"";display:block;margin:0 auto 12px;width:120px;height:30
 /* w: exact Wikipedia article (its main photo). c: Wikimedia Commons photo search. fb: label shown when only a nearby photo exists */
 const DAYS=[
  {id:"d30",d:"30 Dec",w:"Wednesday",t:"Arrive in Panaji, then up to North Goa",r:"N",img:"fontainhas"},
- {id:"d31",d:"31 Dec",w:"Thursday",t:"North Goa, then New Year's Eve",r:"N",img:"chapora"},
+ {id:"d31",d:"31 Dec",w:"Thursday",t:"North Goa, then New Year's Eve",r:"N",img:"querim"},
  {id:"d1",d:"1 Jan",w:"Friday",t:"Drive south. Forts, lagoons, a glowing beach",r:"S",img:"caboshore"},
  {id:"d2",d:"2 Jan",w:"Saturday",t:"Forest falls and the far south beaches",r:"S",img:"palsunset"},
  {id:"pool",d:"Maybe",w:"",t:"If there's time. Move any of these into a day.",r:"",img:"dudh"}
@@ -567,6 +603,9 @@ const FILTERS={all:"All",N:"North",S:"South",beach:"Beaches",adventure:"Adventur
 const RL={N:"North Goa",S:"South Goa",P:"Panaji"};
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var route={page:"home",sub:(()=>{try{return JSON.parse(localStorage.getItem("goa3_sub"))||"d30"}catch(_){return "d30"}})()};
+const SUBS=["bus1","d30","d31","d1","d2","pool","bus2"],SUBN={bus1:"29 Dec · bus there",d30:"30 Dec",d31:"31 Dec",d1:"1 Jan",d2:"2 Jan",pool:"Maybe list",bus2:"3 Jan · bus home"};
+const PAGES=["home","plan","food","ideas","around","sun","mood","pack"];
 let custom=LS.get("goa3_custom",[]),customIds=[];
 function registerCustom(){
   customIds.forEach(id=>{delete byId[id];const i=P.findIndex(p=>p.id===id);if(i>=0)P.splice(i,1)});
@@ -741,7 +780,7 @@ function openMeal(d,m){
   sheet.scrollTop=0;sheet.classList.add("on");scrim.classList.add("on");
   sheet.querySelector("#shX").onclick=closeSheet;
   sheet.querySelectorAll("[data-setmeal]").forEach(b=>b.onclick=()=>{setMeal(d,m,b.dataset.setmeal);closeSheet()});
-  const sf=sheet.querySelector("[data-suggestfood]");if(sf)sf.onclick=e=>{e.preventDefault();closeSheet();setKind("food");document.getElementById("suggest").scrollIntoView({behavior:"smooth"})};
+  const sf=sheet.querySelector("[data-suggestfood]");if(sf)sf.onclick=e=>{e.preventDefault();closeSheet();setKind("food");go("ideas")};
 }
 function setMeal(d,m,v){meals[d]=meals[d]||{};if(v)meals[d][m]=v;else delete meals[d][m];save();drawDays();drawFood();
   const f=FOODBY[v];toast(f?`${MEALN[m]}: ${f.n}`:v==="skip"?`Skipping ${MEALN[m].toLowerCase()}`:v==="hotel"?"Breakfast at Summit":"Cleared")}
@@ -797,8 +836,9 @@ document.getElementById("squad").onclick=e=>{const g=e.target.closest(".girl");i
 drawSquad();
 
 /* ---------- timeline + filters ---------- */
-function drawTL(){document.getElementById("tl").innerHTML=DAYS.filter(d=>d.id!=="pool").map(d=>`<div data-go="${d.id}"><b>${d.d}</b><small>${d.r==="N"?"North":"South"} · ${plan[d.id].length} stops</small></div>`).join("")}
-document.getElementById("tl").onclick=e=>{const s=e.target.closest("[data-go]");if(s)document.getElementById("day-"+s.dataset.go).scrollIntoView({behavior:"smooth"})};
+function drawTL(){const T=[["bus1","29 Dec","Bus there"],...DAYS.filter(d=>d.id!=="pool").map(d=>[d.id,d.d,(d.r==="N"?"North":"South")+" · "+plan[d.id].length+" stops"]),["pool","Maybe",plan.pool.length+" spots"],["bus2","3 Jan","Bus home"]];
+  document.getElementById("tl").innerHTML=T.map(([k,a,b])=>`<div data-go="${k}" class="${k===route.sub?"on":""}"><b>${a}</b><small>${b}</small></div>`).join("");drawPager()}
+document.getElementById("tl").onclick=e=>{const s=e.target.closest("[data-go]");if(s)go("plan/"+s.dataset.go,true)};
 document.getElementById("filters").innerHTML=Object.entries(FILTERS).map(([k,v])=>`<button data-f="${k}" class="${k==="all"?"on":""}">${v}</button>`).join("");
 document.getElementById("filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;
   document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));applyFilter()};
@@ -955,7 +995,7 @@ document.getElementById("spin").onclick=()=>{const out=document.getElementById("
   const iv=setInterval(()=>{out.textContent=byId[SUN[n%SUN.length]].n;n++;if(n>total){clearInterval(iv);petals(20)}},95)};
 
 /* ---------- gallery ---------- */
-const GAL=["cola","kakolem","chapora","fontainhas","arvalemf","church","pebble","dudh"];
+const GAL=["cola","kakolem","querim","fontainhas","arvalemf","church","pebble","dudh"];
 document.getElementById("gallery").innerHTML=GAL.map(id=>`<div data-id="${id}"><span>${esc(byId[id].n)}</span></div>`).join("");
 document.querySelectorAll("#gallery div").forEach(g=>{paint(g,g.dataset.id);g.onclick=()=>openSheet(g.dataset.id)});
 
@@ -1128,17 +1168,29 @@ if(migratePlan()){normalizePlan();saveLocal()}
 if(SHARED_DB&&cleanDB(DB)===SHARED_DB){const b=document.getElementById('dbBox');if(b)b.style.display='none'}
 drawMe();drawNear();drawBus();drawSugg();drawDays();connect();
 
-/* ---------- sidebar ---------- */
-(function(){const side=document.getElementById("side"),scrim=document.getElementById("sideScrim"),btn=document.getElementById("navBtn");
-  const open=v=>{side.classList.toggle("open",v);scrim.classList.toggle("on",v)};
-  btn.onclick=()=>open(!side.classList.contains("open"));scrim.onclick=()=>open(false);
-  side.querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute("href"));
-    if(t)t.scrollIntoView({behavior:"smooth",block:"start"});if(innerWidth<1100)open(false)});
-  const links=[...side.querySelectorAll("a")];
-  function spy(){let cur=null;for(const a of links){const t=document.querySelector(a.getAttribute("href"));if(t&&t.getBoundingClientRect().top<140)cur=a}
-    links.forEach(a=>a.classList.toggle("on",a===cur))}
-  addEventListener("scroll",()=>requestAnimationFrame(spy),{passive:true});spy();
-})();
+
+/* ---------- pages ---------- */
+function parseHash(){const h=location.hash.replace(/^#/,"");if(/db=/.test(h))return null;const [pg,sb]=h.split("/");return PAGES.includes(pg)?{page:pg,sub:SUBS.includes(sb)?sb:null}:null}
+function go(r,keepTop){const [pg,sb]=r.split("/");route.page=PAGES.includes(pg)?pg:"home";if(sb&&SUBS.includes(sb)){route.sub=sb;LS.set("goa3_sub",sb)}
+  const h="#"+route.page+(route.page==="plan"?"/"+route.sub:"");if(location.hash!==h)history.replaceState(null,"",h);applyRoute(keepTop)}
+function applyRoute(keepTop){document.body.dataset.page=route.page;document.body.dataset.sub=route.sub;
+  document.querySelectorAll("#side a").forEach(a=>{const r=a.dataset.r;a.classList.toggle("on",r===route.page||(route.page==="plan"&&r==="plan/"+route.sub))});
+  document.querySelectorAll("#tl [data-go]").forEach(t=>t.classList.toggle("on",t.dataset.go===route.sub));drawPager();
+  if(!keepTop)scrollTo(0,0);else{const t=document.getElementById("tl");if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"})}
+  const side=document.getElementById("side");side.classList.remove("open");document.getElementById("sideScrim").classList.remove("on")}
+function drawPager(){const el=document.getElementById("pager");if(!el)return;const i=SUBS.indexOf(route.sub);
+  el.innerHTML=(i>0?`<button data-go="${SUBS[i-1]}"><small>Before</small>${SUBN[SUBS[i-1]]}</button>`:"<span></span>")+(i<SUBS.length-1?`<button data-go="${SUBS[i+1]}" class="nx"><small>Next</small>${SUBN[SUBS[i+1]]}</button>`:"<span></span>")}
+document.getElementById("pager").onclick=e=>{const b=e.target.closest("[data-go]");if(b)go("plan/"+b.dataset.go)};
+document.getElementById("side").addEventListener("click",e=>{const a=e.target.closest("a[data-r]");if(!a)return;e.preventDefault();go(a.dataset.r)});
+(function(){const side=document.getElementById("side"),scrim=document.getElementById("sideScrim");
+  document.getElementById("navBtn").onclick=()=>{const v=!side.classList.contains("open");side.classList.toggle("open",v);scrim.classList.toggle("on",v)};
+  scrim.onclick=()=>{side.classList.remove("open");scrim.classList.remove("on")}})();
+const TILES=[["plan/d30","The plan","Day by day, drag it around","fontainhas"],["food","Feed us","Brekkie, lunch, dinner","artjuna"],["ideas","Got ideas?","Suggest a place or a cafe","cola"],
+ ["around","Getting around","Scooty, cab or bus","arambol"],["sun","Sunsets","Spin for tonight's spot","purple"],["mood","Beach brain","The moodboard","kakolem"],["pack","Pack the bag","Don't forget the sunscreen","pebble"],["plan/pool","Maybe list","If there's time","dudh"]];
+document.getElementById("tiles").innerHTML=TILES.map(([r,a,b,img])=>`<a href="#${r}" data-go="${r}" data-img="${img}"><span><b>${a}</b><small>${b}</small></span></a>`).join("");
+document.querySelectorAll("#tiles a").forEach(t=>{paint(t,t.dataset.img);t.onclick=e=>{e.preventDefault();go(t.dataset.go)}});
+addEventListener("hashchange",()=>{const r=parseHash();if(r)go(r.page+(r.sub?"/"+r.sub:""))});
+{const r=parseHash();go(r?r.page+(r.sub?"/"+r.sub:""):"home")}
 </script>
 </body>
 </html>

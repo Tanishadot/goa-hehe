@@ -1007,7 +1007,7 @@ document.getElementById("pack").onchange=e=>{packed[e.target.dataset.i]=e.target
 
 /* ---------- share / reset ---------- */
 document.getElementById("wa").onclick=()=>{
-  let t="*The Hehe Trip · Goa*\nhttps://hehe-goa.netlify.app\n\n29 Dec (Tue night): bus to Panaji"+(bus.out.op?` – ${bus.out.op}`:"")+(bus.out.dep?`, leaves ${bus.out.dep}`:"")+(bus.out.board?` from ${bus.out.board}`:"")+"\n";
+  let t="*The Hehe Trip · Goa*\nhttps://tanishadot.github.io/goa-hehe/\n\n29 Dec (Tue night): bus to Panaji"+(bus.out.op?` – ${bus.out.op}`:"")+(bus.out.dep?`, leaves ${bus.out.dep}`:"")+(bus.out.board?` from ${bus.out.board}`:"")+"\n";
   DAYS.filter(d=>d.id!=="pool").forEach(d=>{const s=schedule(d.id);t+=`\n*${d.d}, ${d.w}* (${d.r==="N"?"North":"South"})\n${fmt(toMin(startOf(d.id)))} ${d.id==="d30"?"reach Panaji bus stand":"leave Summit"}\n`+s.rows.filter(r=>!r.meal||(r.pick&&r.pick!=="skip")).map(r=>r.meal?`${fmt(r.arr)} ${MEALN[r.meal]}: ${r.pick==="hotel"?"at Summit":FOODBY[r.pick].n}`:`${fmt(r.arr)} ${byId[r.id].n}${done[r.id]?" (visited)":""}`).join("\n")+`\n${fmt(s.back.arr)} back at Summit (${Math.round(s.total)} km)\n`});
   t+=`\nTransport (${MODES[mode].n}): about ₹${costNow().per.toLocaleString("en-IN")} each\n`;
   t+="\n3 Jan (Sun): checkout by noon, bus home"+(bus.back.op?` – ${bus.back.op}`:"")+(bus.back.dep?`, leaves ${bus.back.dep}`:"")+(bus.back.board?` from ${bus.back.board}`:"")+"\n";
